@@ -22,4 +22,31 @@
 
   <import file="common/build.xml"/>
 
+  <target name="define-cyclonedx-components"
+          depends="define-core-ant-components"
+          if="can.use.cyclonedx">
+    <cdx:externalreferenceset
+        id="antlib-ext-refs"
+        xmlns:cdx="antlib:org.apache.ant.cyclonedx">
+      <externalReference
+          type="VCS"
+          url="https://gitbox.apache.org/repos/asf/ant-antlibs-compress.git"/>
+      <externalReference
+          type="ISSUE_TRACKER"
+          url="https://bz.apache.org/bugzilla/buglist.cgi?component=Compress+Antlib&amp;product=Ant"/>
+    </cdx:externalreferenceset>
+  </target>
+
+  <target name="create-antlib-sbom"
+          depends="define-cyclonedx-components,antlib,define-common-componentbom"
+          if="can.use.cyclonedx">
+    <common-componentbom/>
+  </target>
+
+  <!--target name="ready-for-bin-dist" depends="create-antlib-sbom,common.ready-for-bin-dist"/>
+
+  <target name="after-src-dist" depends="src-sboms"/>
+  <target name="after-bin-dist" depends="bin-sboms"/>
+  <target name="after-fat-bin-dist" depends="fat-bin-sboms"/-->
+
 </project>
