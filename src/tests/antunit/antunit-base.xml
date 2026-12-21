@@ -23,6 +23,16 @@
   <property name="input" location="${java.io.tmpdir}/testinput"/>
   <property name="output" location="${java.io.tmpdir}/testoutput"/>
 
+  <available property="brotli.present"
+             classname="org.brotli.dec.BrotliInputStream"
+             classpathref="classpath.test"/>
+  <available property="xz.present"
+             classname="org.tukaani.xz.XZOutputStream"
+             classpathref="classpath.test"/>
+  <available property="zstd.present"
+             classname="com.github.luben.zstd.ZstdInputStream"
+             classpathref="classpath.test"/>
+
   <target name="tearDown">
     <delete dir="${input}"/>
     <delete dir="${output}"/>
@@ -62,7 +72,7 @@
          java.util.zip.ZipEntry#getTime has started to use extended
          timestamp extra fields contained within ZIP archives, which
          leads to the timestamps contained within our tests to depend
-         onthe local timezone and the version of Java.
+         on the local timezone and the version of Java.
          This target tries to detect whether the newer version is used
          (in which case the pattern including the timezone is
          required).

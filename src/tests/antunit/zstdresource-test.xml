@@ -27,7 +27,7 @@
     <mkdir dir="${output}"/>
   </target>
 
-  <target name="testNativeZstd" depends="setUp">
+  <target name="testNativeZstd" depends="setUp" if="zstd.present">
     <copy todir="${output}">
       <cmp:zstdresource>
         <file file="../resources/asf-logo.gif.zstd"/>

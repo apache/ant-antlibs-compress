@@ -27,7 +27,7 @@
     <mkdir dir="${output}"/>
   </target>
 
-  <target name="testNativeBrotli" depends="setUp">
+  <target name="testNativeBrotli" depends="setUp" if="brotli.present">
     <copy todir="${output}">
       <cmp:brotliresource>
         <file file="../resources/asf-logo.gif.br"/>

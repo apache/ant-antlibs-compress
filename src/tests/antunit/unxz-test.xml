@@ -27,19 +27,19 @@
     <mkdir dir="${output}"/>
   </target>    
 
-  <target name="test1">
+  <target name="test1" if="xz.present">
     <au:expectfailure>
       <cmp:unxz/>
     </au:expectfailure>
   </target>
 
-  <target name="test2">
+  <target name="test2" if="xz.present">
     <au:expectfailure>
       <cmp:unxz src=""/>
     </au:expectfailure>
   </target>
 
-  <target name="testXZTask" depends="setUp">
+  <target name="testXZTask" depends="setUp" if="xz.present">
     <cmp:xz src="../resources/asf-logo.gif"
             destfile="${output}/asf-logo.gif.xz"/>
     <cmp:unxz src="${output}/asf-logo.gif.xz" dest="${output}/asf-logo.gif" />
@@ -47,14 +47,14 @@
                          actual="${output}/asf-logo.gif"/>
   </target>
 
-  <target name="testNativeXZ" depends="setUp">
+  <target name="testNativeXZ" depends="setUp" if="xz.present">
     <cmp:unxz src="../resources/asf-logo.gif.xz"
                 dest="${output}/asf-logo.gif" />
     <au:assertFilesMatch expected="../resources/asf-logo.gif"
                          actual="${output}/asf-logo.gif"/>
   </target>
 
-  <target name="testWithResource" depends="setUp">
+  <target name="testWithResource" depends="setUp" if="xz.present">
     <cmp:unxz dest="${output}/asf-logo.gif">
       <file file="../resources/asf-logo.gif.xz"/>
     </cmp:unxz>
@@ -64,7 +64,7 @@
 
 
   <target name="testConcatenatedStreamsDefault"
-          depends="setUp">
+          depends="setUp" if="xz.present">
     <echo file="${output}/expected">a</echo>
     <cmp:unxz dest="${output}/actual">
       <file file="../resources/multiple.xz"/>
@@ -74,7 +74,7 @@
   </target>
 
   <target name="testConcatenatedStreamsOnlyFirstStream"
-          depends="setUp">
+          depends="setUp" if="xz.present">
     <echo file="${output}/expected">a</echo>
     <cmp:unxz dest="${output}/actual" decompressconcatenated="false">
       <file file="../resources/multiple.xz"/>
@@ -84,7 +84,7 @@
   </target>
 
   <target name="testConcatenatedStreamsAllStreams"
-          depends="setUp">
+          depends="setUp" if="xz.present">
     <echo file="${output}/expected">ab</echo>
     <cmp:unxz dest="${output}/actual" decompressconcatenated="true">
       <file file="../resources/multiple.xz"/>

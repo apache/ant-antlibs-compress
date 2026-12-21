@@ -27,7 +27,7 @@
     <mkdir dir="${output}"/>
   </target>    
 
-  <target name="testNativeXZ" depends="setUp">
+  <target name="testNativeXZ" depends="setUp" if="xz.present">
     <copy todir="${output}">
       <cmp:xzresource>
         <file file="../resources/asf-logo.gif.xz"/>
@@ -39,7 +39,7 @@
   </target>
 
   <target name="testConcatenatedStreamsDefault"
-          depends="setUp">
+          depends="setUp" if="xz.present">
     <echo file="${output}/expected">a</echo>
     <copy todir="${output}">
       <cmp:xzresource>
@@ -52,7 +52,7 @@
   </target>
 
   <target name="testConcatenatedStreamsOnlyFirstStream"
-          depends="setUp">
+          depends="setUp" if="xz.present">
     <echo file="${output}/expected">a</echo>
     <copy todir="${output}">
       <cmp:xzresource decompressconcatenated="false">
@@ -65,7 +65,7 @@
   </target>
 
   <target name="testConcatenatedStreamsAllStreams"
-          depends="setUp">
+          depends="setUp" if="xz.present">
     <echo file="${output}/expected">ab</echo>
     <copy todir="${output}">
       <cmp:xzresource decompressconcatenated="true">

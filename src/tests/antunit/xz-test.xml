@@ -29,7 +29,7 @@
     <touch file="${output}/filetwo" />
   </target>
 
-  <target name="testFailNone" depends="setUp">
+  <target name="testFailNone" depends="setUp" if="xz.present">
     <au:expectfailure expectedmessage="source is required.">
       <cmp:xz destfile="${output}/file.xz">
         <fileset dir="${output}/empty" />
@@ -37,7 +37,7 @@
     </au:expectfailure>
   </target>
 
-  <target name="testFailTwo" depends="setUp">
+  <target name="testFailTwo" depends="setUp" if="xz.present">
     <au:expectfailure expectedmessage="Can only have one source.">
       <cmp:xz destfile="${output}/file.xz">
         <fileset dir="${output}" />
@@ -45,7 +45,7 @@
     </au:expectfailure>
   </target>
 
-  <target name="testFailNoDest" depends="setUp">
+  <target name="testFailNoDest" depends="setUp" if="xz.present">
     <au:expectfailure expectedmessage="dest resource is required.">
       <cmp:xz src="${output}/fileone">
         <dest>
@@ -55,7 +55,7 @@
     </au:expectfailure>
   </target>
 
-  <target name="testFailTwoDests" depends="setUp">
+  <target name="testFailTwoDests" depends="setUp" if="xz.present">
     <au:expectfailure expectedmessage="Can only have one destination resource.">
       <cmp:xz src="${output}/fileone">
         <dest>
@@ -65,14 +65,14 @@
     </au:expectfailure>
   </target>
 
-  <target name="testRealTest" depends="setUp">
+  <target name="testRealTest" depends="setUp" if="xz.present">
     <cmp:xz src="../resources/asf-logo.gif"
               destfile="${output}/asf-logo.gif.xz" />
     <au:assertLogContains text="Building: asf-logo.gif.xz"/>
     <au:assertFileExists file="${output}/asf-logo.gif.xz"/>
   </target>
 
-  <target name="testRealTestWithResource" depends="setUp">
+  <target name="testRealTestWithResource" depends="setUp" if="xz.present">
     <cmp:xz destfile="${output}/asf-logo.gif.xz">
       <file file="../resources/asf-logo.gif"/>
     </cmp:xz>
@@ -80,14 +80,14 @@
     <au:assertFileExists file="${output}/asf-logo.gif.xz"/>
   </target>
 
-  <target name="testDateCheck" depends="setUp">
+  <target name="testDateCheck" depends="setUp" if="xz.present">
     <touch file="${output}/asf-logo.gif.xz"/>
     <cmp:xz src="../resources/asf-logo.gif"
               destfile="${output}/asf-logo.gif.xz" />
     <au:assertLogContains text="Nothing to do: asf-logo.gif.xz is up to date."/>
   </target>
 
-  <target name="testNestedTask" depends="setUp">
+  <target name="testNestedTask" depends="setUp" if="xz.present">
     <cmp:xz destfile="${output}/asf-logo.tar.xz">
       <cmp:tar>
         <cmp:cpiofileset src="../resources/asf-logo.gif.bin.cpio"
