@@ -86,12 +86,18 @@ public class Ar extends ArchiveBase {
                         gid = r.getCollectionFlags().getGroupId();
                     }
 
-                    return new ArArchiveEntry(r.getName(),
-                                              r.getResource().getSize(),
-                                              uid, gid, mode,
-                                              round(r.getResource()
-                                                    .getLastModified(), 1000)
-                                              / 1000);
+                    try {
+                        return new ArArchiveEntry(r.getName(),
+                                                  r.getResource().getSize(),
+                                                  uid, gid, mode,
+                                                  round(r.getResource()
+                                                        .getLastModified(), 1000)
+                                                  / 1000);
+                    } catch (Throwable ex) { // Compress 1.29.0's constructor declares "throws ArchiveException"
+                        BuildException be = BuildException.of(ex);
+                        be.setLocation(getLocation());
+                        throw be;
+                    }
                 }
             });
         setFileSetBuilder(new ArchiveBase.FileSetBuilder() {
