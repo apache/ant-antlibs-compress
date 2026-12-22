@@ -46,6 +46,7 @@ import org.apache.ant.compress.util.EntryHelper;
 import org.apache.ant.compress.util.StreamHelper;
 
 import org.apache.commons.compress.archivers.ArchiveEntry;
+import org.apache.commons.compress.archivers.ArchiveException;
 import org.apache.commons.compress.archivers.ArchiveOutputStream;
 import org.apache.commons.compress.archivers.sevenz.SevenZMethodConfiguration;
 import org.apache.commons.compress.archivers.zip.ExtraFieldUtils;
@@ -1101,7 +1102,7 @@ public abstract class ArchiveBase extends Task {
      * Creates an archive entry for the concrete format.
      */
     public static interface EntryBuilder {
-        ArchiveEntry buildEntry(ResourceWithFlags resource);
+        ArchiveEntry buildEntry(ResourceWithFlags resource) throws ArchiveException;
     }
 
     /**
