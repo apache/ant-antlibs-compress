@@ -63,23 +63,19 @@ public class SevenZ extends ArchiveBase {
                     return o;
                 }
             });
-        setEntryBuilder(
-              new ArchiveBase.EntryBuilder() {
-                @Override
-                public ArchiveEntry buildEntry(ArchiveBase.ResourceWithFlags r) {
-                    SevenZArchiveEntry entry = new SevenZArchiveEntry();
-                    entry.setName(r.getName());
-                    entry.setDirectory(r.getResource().isDirectory());
-                    entry.setLastModifiedDate(new Date(r.getResource()
-                                                       .getLastModified()));
-                    entry.setSize(r.getResource().getSize());
-                    if (keepCompression
-                        && r.getResourceFlags().hasContentMethods()) {
-                        entry.setContentMethods(r.getResourceFlags()
-                                                .getContentMethods());
-                    }
-                    return entry;
+        setEntryBuilder(r -> {
+                SevenZArchiveEntry entry = new SevenZArchiveEntry();
+                entry.setName(r.getName());
+                entry.setDirectory(r.getResource().isDirectory());
+                entry.setLastModifiedDate(new Date(r.getResource()
+                                                   .getLastModified()));
+                entry.setSize(r.getResource().getSize());
+                if (keepCompression
+                    && r.getResourceFlags().hasContentMethods()) {
+                    entry.setContentMethods(r.getResourceFlags()
+                                            .getContentMethods());
                 }
+                return entry;
             });
         setFileSetBuilder(new ArchiveBase.FileSetBuilder() {
                 @Override

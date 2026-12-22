@@ -56,49 +56,39 @@ public class Ar extends ArchiveBase {
                     return o;
                 }
             });
-        setEntryBuilder(
-              new ArchiveBase.EntryBuilder() {
-                @Override
-                public ArchiveEntry buildEntry(ArchiveBase.ResourceWithFlags r) {
-                    boolean isDir = r.getResource().isDirectory();
-                    if (isDir) {
-                        throw new BuildException(NO_DIRS_MESSAGE);
-                    }
-
-                    int mode = ArchiveFileSet.DEFAULT_FILE_MODE;
-                    if (r.getCollectionFlags().hasModeBeenSet()) {
-                        mode = r.getCollectionFlags().getMode();
-                    } else if (r.getResourceFlags().hasModeBeenSet()) {
-                        mode = r.getResourceFlags().getMode();
-                    }
-
-                    int uid = 0;
-                    if (r.getResourceFlags().hasUserIdBeenSet()) {
-                        uid = r.getResourceFlags().getUserId();
-                    } else if (r.getCollectionFlags().hasUserIdBeenSet()) {
-                        uid = r.getCollectionFlags().getUserId();
-                    }
-
-                    int gid = 0;
-                    if (r.getResourceFlags().hasGroupIdBeenSet()) {
-                        gid = r.getResourceFlags().getGroupId();
-                    } else if (r.getCollectionFlags().hasGroupIdBeenSet()) {
-                        gid = r.getCollectionFlags().getGroupId();
-                    }
-
-                    try {
-                        return new ArArchiveEntry(r.getName(),
-                                                  r.getResource().getSize(),
-                                                  uid, gid, mode,
-                                                  round(r.getResource()
-                                                        .getLastModified(), 1000)
-                                                  / 1000);
-                    } catch (Throwable ex) { // Compress 1.29.0's constructor declares "throws ArchiveException"
-                        BuildException be = BuildException.of(ex);
-                        be.setLocation(getLocation());
-                        throw be;
-                    }
+        setEntryBuilder(r -> {
+                boolean isDir = r.getResource().isDirectory();
+                if (isDir) {
+                    throw new BuildException(NO_DIRS_MESSAGE);
                 }
+
+                int mode = ArchiveFileSet.DEFAULT_FILE_MODE;
+                if (r.getCollectionFlags().hasModeBeenSet()) {
+                    mode = r.getCollectionFlags().getMode();
+                } else if (r.getResourceFlags().hasModeBeenSet()) {
+                    mode = r.getResourceFlags().getMode();
+                }
+
+                int uid = 0;
+                if (r.getResourceFlags().hasUserIdBeenSet()) {
+                    uid = r.getResourceFlags().getUserId();
+                } else if (r.getCollectionFlags().hasUserIdBeenSet()) {
+                    uid = r.getCollectionFlags().getUserId();
+                }
+
+                int gid = 0;
+                if (r.getResourceFlags().hasGroupIdBeenSet()) {
+                    gid = r.getResourceFlags().getGroupId();
+                } else if (r.getCollectionFlags().hasGroupIdBeenSet()) {
+                    gid = r.getCollectionFlags().getGroupId();
+                }
+
+                return new ArArchiveEntry(r.getName(),
+                                          r.getResource().getSize(),
+                                          uid, gid, mode,
+                                          round(r.getResource()
+                                                .getLastModified(), 1000)
+                                          / 1000);
             });
         setFileSetBuilder(new ArchiveBase.FileSetBuilder() {
                 @Override

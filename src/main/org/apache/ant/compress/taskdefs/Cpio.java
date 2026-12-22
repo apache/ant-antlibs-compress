@@ -51,46 +51,42 @@ public class Cpio extends ArchiveBase {
                                                        encoding);
                 }
             });
-        setEntryBuilder(
-              new ArchiveBase.EntryBuilder() {
-                @Override
-                public ArchiveEntry buildEntry(ArchiveBase.ResourceWithFlags r) {
-                    boolean isDir = r.getResource().isDirectory();
-                    CpioArchiveEntry ent =
-                        new CpioArchiveEntry(format.getFormat(), r.getName(),
-                                             isDir
-                                             ? 0 : r.getResource().getSize());
-                    ent.setTime(round(r.getResource().getLastModified(), 1000)
-                                / 1000);
+        setEntryBuilder(r -> {
+                boolean isDir = r.getResource().isDirectory();
+                CpioArchiveEntry ent =
+                    new CpioArchiveEntry(format.getFormat(), r.getName(),
+                                         isDir
+                                         ? 0 : r.getResource().getSize());
+                ent.setTime(round(r.getResource().getLastModified(), 1000)
+                            / 1000);
 
-                    int mode = isDir
-                        ? ArchiveFileSet.DEFAULT_DIR_MODE
-                        : ArchiveFileSet.DEFAULT_FILE_MODE;
-                    if (!isDir && r.getCollectionFlags().hasModeBeenSet()) {
-                        ent.setMode(r.getCollectionFlags().getMode());
-                    } else if (isDir
-                               && r.getCollectionFlags().hasDirModeBeenSet()) {
-                        ent.setMode(r.getCollectionFlags().getDirMode());
-                    } else if (r.getResourceFlags().hasModeBeenSet()) {
-                        ent.setMode(r.getResourceFlags().getMode());
-                    } else {
-                        ent.setMode(mode);
-                    }
-
-                    if (r.getResourceFlags().hasUserIdBeenSet()) {
-                        ent.setUID(r.getResourceFlags().getUserId());
-                    } else if (r.getCollectionFlags().hasUserIdBeenSet()) {
-                        ent.setUID(r.getCollectionFlags().getUserId());
-                    }
-
-                    if (r.getResourceFlags().hasGroupIdBeenSet()) {
-                        ent.setGID(r.getResourceFlags().getGroupId());
-                    } else if (r.getCollectionFlags().hasGroupIdBeenSet()) {
-                        ent.setGID(r.getCollectionFlags().getGroupId());
-                    }
- 
-                    return ent;
+                int mode = isDir
+                    ? ArchiveFileSet.DEFAULT_DIR_MODE
+                    : ArchiveFileSet.DEFAULT_FILE_MODE;
+                if (!isDir && r.getCollectionFlags().hasModeBeenSet()) {
+                    ent.setMode(r.getCollectionFlags().getMode());
+                } else if (isDir
+                           && r.getCollectionFlags().hasDirModeBeenSet()) {
+                    ent.setMode(r.getCollectionFlags().getDirMode());
+                } else if (r.getResourceFlags().hasModeBeenSet()) {
+                    ent.setMode(r.getResourceFlags().getMode());
+                } else {
+                    ent.setMode(mode);
                 }
+
+                if (r.getResourceFlags().hasUserIdBeenSet()) {
+                    ent.setUID(r.getResourceFlags().getUserId());
+                } else if (r.getCollectionFlags().hasUserIdBeenSet()) {
+                    ent.setUID(r.getCollectionFlags().getUserId());
+                }
+
+                if (r.getResourceFlags().hasGroupIdBeenSet()) {
+                    ent.setGID(r.getResourceFlags().getGroupId());
+                } else if (r.getCollectionFlags().hasGroupIdBeenSet()) {
+                    ent.setGID(r.getCollectionFlags().getGroupId());
+                }
+ 
+                return ent;
             });
         setFileSetBuilder(new ArchiveBase.FileSetBuilder() {
                 @Override
