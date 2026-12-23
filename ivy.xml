@@ -66,7 +66,6 @@
     <dependency org="org.brotli" name="dec" rev="0.1.2" conf="default"/>
     <dependency org="com.github.luben" name="zstd-jni" rev="1.6.0-2" conf="default"/>
     <dependency org="org.apache.ant" name="ant" rev="1.10.13" conf="provided->default"/>
-    <dependency org="junit" name="junit" rev="4.13" conf="test->default"/>
     <dependency org="org.apache.ant" name="ant-antunit" rev="1.5.0"
                 conf="test->default" transitive="false"  />
   </dependencies>
