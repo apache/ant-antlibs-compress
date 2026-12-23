@@ -141,7 +141,7 @@ public class SevenZStreamFactory implements FileAwareArchiveStreamFactory {
             zipFile.write(b, off, len);
         }
                 
-        public void setContentCompression(SevenZMethod method) {
+        public void setContentCompression(SevenZMethod method) throws IOException {
             zipFile.setContentCompression(method);
         }
 
