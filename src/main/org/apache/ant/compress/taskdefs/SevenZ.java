@@ -113,7 +113,11 @@ public class SevenZ extends ArchiveBase {
         if (contentMethods == null) {
             contentMethods = new ArrayList<>();
         }
-        contentMethods.add(asMethodConfiguration(cm));
+        try {
+            contentMethods.add(asMethodConfiguration(cm));
+        } catch (IOException ex) {
+            throw new BuildException(ex, getLocation());
+        }
     }
 
     /**
@@ -133,7 +137,7 @@ public class SevenZ extends ArchiveBase {
     }
 
     private static SevenZMethodConfiguration
-        asMethodConfiguration(ContentMethod cm) {
+        asMethodConfiguration(ContentMethod cm) throws IOException {
         return new SevenZMethodConfiguration(asMethod(cm.method), cm.option);
     }
 
