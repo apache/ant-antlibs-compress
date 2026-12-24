@@ -30,38 +30,38 @@
     </jar>
   </target>
 
-  <target name="testSrcfileIsRequired">
+  <target name="testSrcfileIsRequired" if="asm.present">
     <au:expectfailure expectedMessage="is required">
       <cmp:pack200normalize/>
     </au:expectfailure>
   </target>
 
-  <target name="testSrcfileMustExist">
+  <target name="testSrcfileMustExist" if="asm.present">
     <au:expectfailure expectedMessage="bar.jar doesn't exist">
       <cmp:pack200normalize srcfile="${bar}"/>
     </au:expectfailure>
   </target>
 
-  <target name="testSrcfileMustNotBeADirectory">
+  <target name="testSrcfileMustNotBeADirectory" if="asm.present">
     <au:expectfailure expectedMessage="testoutput must be a file">
       <cmp:pack200normalize srcfile="${output}"/>
     </au:expectfailure>
   </target>
 
-  <target name="testDestfileMustNotBeADirectory">
+  <target name="testDestfileMustNotBeADirectory" if="asm.present">
     <au:expectfailure expectedMessage="testoutput must be a file">
       <cmp:pack200normalize srcfile="${foo}" destfile="${output}"/>
     </au:expectfailure>
   </target>
 
-  <target name="testNormalizeSelfWithoutForceDoesntDoAnything">
+  <target name="testNormalizeSelfWithoutForceDoesntDoAnything" if="asm.present">
     <cmp:pack200normalize srcfile="${foo}"/>
     <au:assertLogContains
         text=" not normalized as force attribute is false."
         level="verbose"/>
   </target>
 
-  <target name="testNormalizeDoesntDoAnythingWhenTargetIsUpToDate" depends="setUp">
+  <target name="testNormalizeDoesntDoAnythingWhenTargetIsUpToDate" depends="setUp" if="asm.present">
     <touch file="${bar}"/>
     <cmp:pack200normalize srcfile="${foo}"
                           destfile="${bar}"/>
@@ -73,20 +73,20 @@
         level="verbose"/>
   </target>
 
-  <target name="testNormalizeSelfWithForce">
+  <target name="testNormalizeSelfWithForce" if="asm.present">
     <touch file="${bar}"/>
     <sleep seconds="2"/>
     <cmp:pack200normalize srcfile="${foo}" force="true"/>
     <au:assertDestIsOutofdate src="${foo}" dest="${bar}"/>
   </target>
 
-  <target name="testNormalizeNonExistantTarget">
+  <target name="testNormalizeNonExistantTarget" if="asm.present">
     <sleep seconds="2"/>
     <cmp:pack200normalize srcfile="${foo}" destfile="${bar}"/>
     <au:assertDestIsOutofdate dest="${foo}" src="${bar}"/>
   </target>
 
-  <target name="testNormalizesOutOfDateTarget">
+  <target name="testNormalizesOutOfDateTarget" if="asm.present">
     <touch file="${bar}"/>
     <sleep seconds="2"/>
     <touch file="${foo}"/>

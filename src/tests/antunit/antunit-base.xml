@@ -32,6 +32,9 @@
   <available property="zstd.present"
              classname="com.github.luben.zstd.ZstdInputStream"
              classpathref="classpath.test"/>
+  <available property="asm.present"
+             classname="org.objectweb.asm.Attribute"
+             classpathref="classpath.test"/>
 
   <target name="tearDown">
     <delete dir="${input}"/>

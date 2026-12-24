@@ -21,13 +21,13 @@
 
   <import file="pack200-base.xml" />
 
-  <target name="testAgainstPack200Task" depends="setUp">
+  <target name="testAgainstPack200Task" depends="setUp" if="asm.present">
     <cmp:unpack200 src="${input}/test.pack" dest="${input}/test.zip"/>
     <cmp:unzip src="${input}/test.zip" dest="${output}"/>
     <assertFooMatches/>
   </target>
 
-  <target name="testAgainstNativePack200" depends="setUp">
+  <target name="testAgainstNativePack200" depends="setUp" if="asm.present">
     <cmp:unpack200 src="../resources/Foo.pack"
                    dest="${input}/test.zip" />
     <cmp:unzip src="${input}/test.zip" dest="${output}" />
@@ -37,7 +37,7 @@
         expected="${java.dir}/Foo.java"/>
   </target>
 
-  <target name="testTempFileStrategy" depends="setUp">
+  <target name="testTempFileStrategy" depends="setUp" if="asm.present">
     <cmp:unpack200 src="${input}/test.pack"
                    dest="${input}/test.zip"
                    pack200strategy="temp-file"/>
@@ -45,7 +45,7 @@
     <assertFooMatches/>
   </target>
 
-  <target name="testProperties" depends="setUp">
+  <target name="testProperties" depends="setUp" if="asm.present">
     <cmp:unpack200 src="${input}/test.pack"
                    dest="${input}/test.zip">
       <property key="unpack.deflate.hint" value="keep"/>
@@ -54,7 +54,7 @@
     <assertFooMatches/>
   </target>
 
-  <target name="testDoesntSupportConcatenatedStreams">
+  <target name="testDoesntSupportConcatenatedStreams" if="asm.present">
     <au:expectfailure>
       <cmp:unpack200 src="${input}/test.pack"
                      dest="${input}/test.zip"

@@ -23,7 +23,7 @@
 
   <import file="pack200-base.xml" />
 
-  <target name="testNativePack200" depends="setUp">
+  <target name="testNativePack200" depends="setUp" if="asm.present">
     <copy todir="${output}">
       <cmp:zipfileset>
         <cmp:pack200resource>
@@ -35,7 +35,7 @@
                          actual="${output}/Foo.java"/>
   </target>
 
-  <target name="testDoesntSupportConcatenatedStreams">
+  <target name="testDoesntSupportConcatenatedStreams" if="asm.present">
     <au:expectfailure>
       <copy todir="${output}">
         <cmp:zipfileset>

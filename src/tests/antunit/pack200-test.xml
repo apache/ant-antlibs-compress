@@ -22,14 +22,14 @@
 
   <import file="pack200-base.xml" />
 
-  <target name="testRealTest" depends="setUp">
+  <target name="testRealTest" depends="setUp" if="asm.present">
     <cmp:pack200 destfile="${output}/test.pack"
                  src="${input}/test.jar"/>
     <au:assertLogContains text="Building: test.pack"/>
     <au:assertFileExists file="${output}/test.pack"/>
   </target>
 
-  <target name="testRealTestWithResource" depends="setUp">
+  <target name="testRealTestWithResource" depends="setUp" if="asm.present">
     <cmp:pack200 destfile="${output}/test.pack">
       <file file="${input}/test.jar"/>
     </cmp:pack200>
@@ -37,7 +37,7 @@
     <au:assertFileExists file="${output}/test.pack"/>
   </target>
 
-  <target name="testDateCheck" depends="setUp">
+  <target name="testDateCheck" depends="setUp" if="asm.present">
     <sleep seconds="2"/>
     <touch file="${input}/test.pack"/>
     <cmp:pack200 destfile="${input}/test.pack"
@@ -45,7 +45,7 @@
     <au:assertLogContains text="Nothing to do: test.pack is up to date."/>
   </target>
 
-  <target name="testNestedTask" depends="setUp">
+  <target name="testNestedTask" depends="setUp" if="asm.present">
     <cmp:pack200 destfile="${output}/test.pack">
       <cmp:zip>
         <cmp:cpiofileset src="../resources/asf-logo.gif.bin.cpio"
@@ -65,7 +65,7 @@
     </au:assertTrue>
   </target>
 
-  <target name="testTempFileStrategy" depends="setUp">
+  <target name="testTempFileStrategy" depends="setUp" if="asm.present">
     <cmp:pack200 src="${input}/test.jar"
                  destfile="${output}/test.pack"
                  pack200strategy="temp-file"/>
@@ -73,7 +73,7 @@
     <au:assertFileExists file="${output}/test.pack"/>
   </target>
 
-  <target name="testProperties" depends="setUp">
+  <target name="testProperties" depends="setUp" if="asm.present">
     <cmp:pack200 src="${input}/test.jar"
                  destfile="${output}/test.pack">
       <property key="pack.effort" value="9"/>
@@ -82,7 +82,7 @@
     <au:assertFileExists file="${output}/test.pack"/>
   </target>
 
-  <target name="testNestingOfPackTasks" depends="setUp">
+  <target name="testNestingOfPackTasks" depends="setUp" if="asm.present">
     <cmp:gzip destfile="${output}/test.pack.gz">
       <cmp:pack200 src="../resources/asf-logo.gif.zip"/>
     </cmp:gzip>
