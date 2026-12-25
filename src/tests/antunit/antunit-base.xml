@@ -23,18 +23,66 @@
   <property name="input" location="${java.io.tmpdir}/testinput"/>
   <property name="output" location="${java.io.tmpdir}/testoutput"/>
 
-  <available property="brotli.present"
-             classname="org.brotli.dec.BrotliInputStream"
-             classpathref="classpath.test"/>
-  <available property="xz.present"
-             classname="org.tukaani.xz.XZOutputStream"
-             classpathref="classpath.test"/>
-  <available property="zstd.present"
-             classname="com.github.luben.zstd.ZstdInputStream"
-             classpathref="classpath.test"/>
-  <available property="asm.present"
-             classname="org.objectweb.asm.Attribute"
-             classpathref="classpath.test"/>
+  <condition property="brotli.present">
+    <and>
+      <not>
+        <equals arg1="${build.sysclasspath}" arg2="only"/>
+      </not>
+      <available classname="org.brotli.dec.BrotliInputStream"
+                 classpathref="classpath.test"/>
+    </and>
+  </condition>
+  <condition property="brotli.present">
+    <and>
+      <equals arg1="${build.sysclasspath}" arg2="only"/>
+      <available classname="org.brotli.dec.BrotliInputStream"/>
+    </and>
+  </condition>
+  <condition property="xz.present">
+    <and>
+      <not>
+        <equals arg1="${build.sysclasspath}" arg2="only"/>
+      </not>
+      <available classname="org.tukaani.xz.XZOutputStream"
+                 classpathref="classpath.test"/>
+    </and>
+  </condition>
+  <condition property="xz.present">
+    <and>
+      <equals arg1="${build.sysclasspath}" arg2="only"/>
+      <available classname="org.tukaani.xz.XZOutputStream"/>
+    </and>
+  </condition>
+  <condition property="zstd.present">
+    <and>
+      <not>
+        <equals arg1="${build.sysclasspath}" arg2="only"/>
+      </not>
+      <available classname="com.github.luben.zstd.ZstdInputStream"
+                 classpathref="classpath.test"/>
+    </and>
+  </condition>
+  <condition property="zstd.present">
+    <and>
+      <equals arg1="${build.sysclasspath}" arg2="only"/>
+      <available classname="com.github.luben.zstd.ZstdInputStream"/>
+    </and>
+  </condition>
+  <condition property="asm.present">
+    <and>
+      <not>
+        <equals arg1="${build.sysclasspath}" arg2="only"/>
+      </not>
+      <available classname="org.objectweb.asm.Attribute"
+                 classpathref="classpath.test"/>
+    </and>
+  </condition>
+  <condition property="asm.present">
+    <and>
+      <equals arg1="${build.sysclasspath}" arg2="only"/>
+      <available classname="org.objectweb.asm.Attribute"/>
+    </and>
+  </condition>
 
   <target name="tearDown">
     <delete dir="${input}"/>
